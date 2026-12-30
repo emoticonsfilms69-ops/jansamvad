@@ -63,3 +63,10 @@ The Edge Function resolves a volunteer ID to its Auth user and checks the PIN
 through Supabase Auth. RLS restricts case reads to the authenticated volunteer;
 case creation is available only through the security-definer `submit_case`
 function.
+
+## Download a test APK
+
+After pushing the app code, open **Actions → Build Flutter APK → Run workflow**.
+Enter the Supabase API URL and publishable key. Download the
+`jansamvad-android-apk` artifact from the completed run. This APK is for testing;
+configure Android release signing before distributing it.
