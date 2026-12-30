@@ -27,6 +27,7 @@ mobile_app/.flutter-plugins-dependencies
 mobile_app/.packages
 mobile_app/.pub-cache/
 mobile_app/.pub/
+mobile_app/local.dev.json
 
 # Android / iOS build artifacts
 mobile_app/android/.gradle/
