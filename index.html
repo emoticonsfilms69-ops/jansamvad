@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>JAN-SAMVAD · Volunteer Console</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230B1526%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-size=%2238%22 fill=%22%23FFB020%22>ज</text></svg>">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{
   --ink:#0B1526; --ink2:#111F38; --ink3:#1A2C4C; --inkline:#24385E;
@@ -692,6 +693,8 @@ td input[type=checkbox],th input[type=checkbox]{width:16px;height:16px;accent-co
             <div class="card"><h3>🧰 <span data-i18n="controls">Preview controls</span></h3>
               <div style="display:flex;gap:9px;flex-wrap:wrap">
                 <button class="btn btn-ghost btn-sm" id="btnExportJson">⬇ Export all (JSON)</button>
+                <label class="btn btn-ghost btn-sm" for="fileImport">⬆ Import backup</label>
+                <input type="file" id="fileImport" accept="application/json,.json" hidden>
                 <button class="btn btn-danger btn-sm" id="btnReset">↺ Reset demo data</button>
               </div>
             </div>
@@ -1312,6 +1315,24 @@ $('btnExportJson').onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jansamvad-data.json';a.click();URL.revokeObjectURL(a.href);
  toast('All data exported as JSON',{icon:'🗄'});
 };
+$('fileImport').onchange=e=>{
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(String(reader.result||''));
+   if(!Array.isArray(data.cases)||typeof data.seq!=='number')throw new Error('Invalid backup');
+   if(!data.cases.every(c=>typeof c.id==='string'&&typeof c.regDate==='string'&&typeof c.name==='string'))throw new Error('Invalid case data');
+   confirmModal('Import backup?','This replaces the cases and saved views in this browser with '+data.cases.length+' cases.',()=>{
+    S={...freshState(),...data,logged:S.logged};
+    SEL.clear();activeView=null;save();renderAll();go('overview');
+    toast('Backup imported · '+S.cases.length+' cases restored',{icon:'🗄'});
+   });
+  }catch(err){toast('Could not import: choose a valid JAN-SAMVAD JSON backup',{icon:'⚠'})}
+  e.target.value='';
+ };
+ reader.readAsText(file);
+};
 $('btnReset').onclick=()=>confirmModal('Reset demo data?','This restores the original 18 seeded cases and clears your changes in this preview.',()=>{const keep={vol:S.vol,district:S.district,ward:S.ward,lang:S.lang,logged:true};S={...freshState(),...keep};SEL.clear();activeView=null;save();renderAll();go('overview');toast('Demo data reset',{icon:'↺'})});
 
 /* ================= RENDER ALL / INIT ================= */
@@ -1330,6 +1351,7 @@ function renderAll(){
  $('spokes').innerHTML=sp;
  applyLang();
  if(S.logged){enterApp()}
+ if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
 })();
 </script>
 </body>

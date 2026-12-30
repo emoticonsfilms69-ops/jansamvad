@@ -1,0 +1,11 @@
+{
+  "name": "JAN-SAMVAD Volunteer Console",
+  "short_name": "JAN-SAMVAD",
+  "description": "Offline civic grievance routing and case tracking",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F0E2",
+  "theme_color": "#0B1526",
+  "icons": []
+}
