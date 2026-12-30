@@ -4,8 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>JAN-SAMVAD · Volunteer Console</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230B1526%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-size=%2238%22 fill=%22%23FFB020%22>ज</text></svg>">
 <style>
 :root{
   --ink:#0B1526; --ink2:#111F38; --ink3:#1A2C4C; --inkline:#24385E;
@@ -861,7 +860,7 @@ fillWards($('fWard'),'basti',12);
 $('fDistrict').onchange=e=>fillWards($('fWard'),e.target.value,1);
 $('loginForm').onsubmit=e=>{
  e.preventDefault();
- const v=$('fVol').trim(),p=$('fPin').trim();
+ const v=$('fVol').value.trim(),p=$('fPin').value.trim();
  const err=$('loginErr');
  if(!/^E2027-\d{4}$/.test(v)){err.textContent='Volunteer ID must look like E2027-0001.';err.style.display='block';return}
  if(!/^\d{4}$/.test(p)){err.textContent='PIN must be exactly 4 digits.';err.style.display='block';return}
