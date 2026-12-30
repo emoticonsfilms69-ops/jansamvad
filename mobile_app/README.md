@@ -68,5 +68,6 @@ function.
 
 After pushing the app code, open **Actions → Build Flutter APK → Run workflow**.
 Enter the Supabase API URL and publishable key. Download the
-`jansamvad-android-apk` artifact from the completed run. This APK is for testing;
-configure Android release signing before distributing it.
+`jansamvad-android-apk` artifact from the completed run. The workflow builds
+the ARM64 APK for smaller downloads. This APK is for testing; configure Android
+release signing before distributing it.
