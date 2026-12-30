@@ -744,7 +744,13 @@ const KB={
 };
 const CAT_ORDER=['ration','pension','ayushman','civic','electricity','aadhaar','voter','bank','pan','education','employment','other'];
 const AREAS=[['aadhaar','Aadhaar enrolment/update'],['voter','Voter registration/correction'],['pan','PAN card'],['bank','Bank account / inclusion'],['ration','Ration card'],['ayushman','Ayushman / health'],['schemes','Government schemes'],['pension','Pension / social security'],['education','Education'],['employment','Employment / livelihood'],['civic','Road / drainage / water / electricity'],['other','Other']];
-const WARDS={basti:25,gorakhpur:80};
+const WARD_NAMES={
+ basti:['नरहरिया','मिश्रौलिया','मुरली जोत','पांडेय बाजार','पिकौरा शिवगुलाम','चिकवा टोला','सुर्ती हट्टा','तुरकहिया','विशुन पुरवा','माली टोला','पठान टोला','रौता पार','महरीखावा','गाँव गोडिया','पिकौरा दत्त राय','कम्पनी बाग','पुराना डाकखाना','बेलवाडाडी','ओरी जोत','इटेलिया','रामेश्वरपुरी','बैरिहवा','आवास विकास','कटरा','पिकौरा बक्श'],
+ gorakhpur:['महादेव झारखंडी','बाबा राघवदास नगर','रानीडीहा','मदन मोहन मालवीय नगर','बाबा गंभीरनाथ नगर','खोराबार','महादेव झारखंडी 2','चरगांवा','नकहा','माधवनगर','बड़गो','अशोक नगर','संझाई','डॉ. राजेंद्र प्रसाद नगर','हनुमंत नगर','दिग्विजय नगर','शिवपुर','गायत्रीनगर','गोपालपुर','लच्छीपुर','मोहनपुर','तुलसीराम पश्चिमी','शहीद शिवसिंह क्षेत्री नगर','मत्स्येंद्र नगर','गिरधरगंज','बेतियाहाता','जटेपुर','मानसरोवर नगर','पंडित राम प्रसाद बिस्मिल नगर','गुलरिहा','हरसेवकपुर','शहीद अशफाकउल्लाह नगर','नरसिंहपुर','विश्वकर्मापुरम बौलिया','सालिकराम नगर','लोहिया नगर','भरवलिया','कान्हा उपवन नगर','गायघाट','कृष्णानगर','माधोपुर','महाराणा प्रताप नगर','शाहपुर','बसंतपुर','मैत्रीपुरम','शक्तिनगर','महात्मा ज्योतिबा फुले नगर','धर्मशाला बाजार','बेनीगंज रुद्रपुर','कल्याणपुर','देवी प्रसाद नगर','विजय चौक','रामजानकी नगर','उर्वरक नगर','बंधू सिंह नगर','रघुपति सहाय फिराक नगर','रायगंज','सूरजकुंड धाम नगर','आत्माराम नगर','विकास नगर','साहबगंज','माया बाजार','जगन्नाथपुर','विष्णुपुरम','कृष्ण मोहन पांडेय नगर','नेताजी सुभाष नगर','सरदार भगत सिंह नगर','महर्षि दधीचि नगर','श्रीराम चौक','चंद्रशेखर आजाद चौक','आर्य नगर','सिविल लाइन 2','शिवजी नगर','संत झूलेलाल नगर','शिवाजी नगर','घंटाघर','गीताप्रेस नगर','पुराना गोरखपुर','सिविल लाइन 1','राप्तीनगर']
+};
+const WARDS={basti:WARD_NAMES.basti.length,gorakhpur:WARD_NAMES.gorakhpur.length};
+const wardName=(district,number)=>(WARD_NAMES[district]&&WARD_NAMES[district][number-1])||('Ward '+number);
+const wardLabel=(district,number)=>'Ward '+number+' · '+wardName(district,number);
 const I18N={
  en:{login:'Enter console',nav_overview:'Overview',nav_cases:'Case Registry',nav_scan:'Scan Form',nav_rem:'Reminders',nav_sla:'SLA Board',nav_rep:'Reports',nav_kb:'Knowledge Base',nav_proj:'Project Status',k_today:'Today at a glance',ov_title:'Ward Overview',new_scan:'Scan new form',intake:'Intake · last 7 days',mix:'Issue mix',queue:'Follow-up queue',drag_hint:'drag to prioritise',sla_health:'SLA health',recent:'Recent activity',k_registry:'Registry · Section 7 tracking',cases_title:'Case Registry',cases_sub:'Search, filter, sort, bulk-act. Click any row for the full form.',export_csv:'Export CSV',selected:'selected',k_phygital:'Phygital intake',scan_title:'Scan & Register',scan_sub:'Paper A4 → verified digital case in four steps.',w_capture:'Capture',w_review:'Review',w_analyze:'Analyze',w_register:'Register',capture:'Capture form',use_demo:'Use sample extraction',upload:'Upload photo',back:'Back',analyze:'Analyze issue',reading:'Reading the form…',matching:'Matching Section 3 + 4 against the ward knowledge base',detected:'Detected issue',route:'Government route',open_portal:'Open government portal',register_case:'Register case',edit:'Edit',view_case:'View case',next_scan:'Next form',k_never:'Never miss a citizen',rem_title:'Follow-up Reminders',rem_sub:'Overdue first. Snooze +3 days, resolve, or open the full case.',k_service:'Service-level clocks',sla_title:'SLA Board',sla_sub:'Expected resolution windows per issue type, running live.',k_office:'Office export · Section 7',rep_title:'Reports & Export',rep_sub:'Date-ranged CSV (Excel-ready, Hindi-safe) and a summary brief. No Aadhaar/bank data ever included.',range:'Date range',dl_csv:'Download CSV',gen_brief:'Generate brief',copy:'Copy',brief:'Summary brief',k_ip:'Core IP · lives server-side in Supabase',kb_title:'Knowledge Base',kb_sub:'Issue → department → portal → documents → Hindi SOP → SLA. Read-only here.',k_where:'Where you are right now',proj_title:'Project Status',proj_sub:'Your real build journey — repo, backend, app, pilot.',milestones:'Milestones',data_mode:'Data mode',controls:'Preview controls'},
  hi:{login:'कंसोल खोलें',nav_overview:'अवलोकन',nav_cases:'केस रजिस्टर',nav_scan:'फॉर्म स्कैन',nav_rem:'रिमाइंडर',nav_sla:'SLA बोर्ड',nav_rep:'रिपोर्ट',nav_kb:'ज्ञान आधार',nav_proj:'परियोजना स्थिति',k_today:'आज एक नज़र में',ov_title:'वार्ड अवलोकन',new_scan:'नया फॉर्म स्कैन',intake:'पिछले 7 दिन · फॉर्म',mix:'समस्या मिश्रण',queue:'फॉलो-अप कतार',drag_hint:'खींचकर प्राथमिकता दें',sla_health:'SLA स्थिति',recent:'हाल की गतिविधि',k_registry:'रजिस्टर · अनुभाग 7 ट्रैकिंग',cases_title:'केस रजिस्टर',cases_sub:'खोजें, फ़िल्टर, सॉर्ट, बल्क-कार्रवाई। पूरा फॉर्म देखने के लिए पंक्ति पर क्लिक करें।',export_csv:'CSV निर्यात',selected:'चयनित',k_phygital:'फिजिटल इनटेक',scan_title:'स्कैन और पंजीकरण',scan_sub:'कागज़ A4 → चार चरणों में डिजिटल केस।',w_capture:'कैप्चर',w_review:'समीक्षा',w_analyze:'विश्लेषण',w_register:'पंजीकरण',capture:'फॉर्म कैप्चर करें',use_demo:'नमूना डेटा भरें',upload:'फोटो अपलोड',back:'वापस',analyze:'समस्या विश्लेषण',reading:'फॉर्म पढ़ा जा रहा है…',matching:'अनुभाग 3 + 4 का वार्ड ज्ञान आधार से मिलान',detected:'पहचानी गई समस्या',route:'सरकारी मार्ग',open_portal:'सरकारी पोर्टल खोलें',register_case:'केस पंजीकृत करें',edit:'संपादित',view_case:'केस देखें',next_scan:'अगला फॉर्म',k_never:'कोई नागरिक न छूटे',rem_title:'फॉलो-अप रिमाइंडर',rem_sub:'पहले ओवरड्यू। +3 दिन स्नूज़, हल करें, या पूरा केस खोलें।',k_service:'सेवा-स्तार घड़ियाँ',sla_title:'SLA बोर्ड',sla_sub:'प्रति समस्या प्रकार अपेक्षित समाधान समय, लाइव।',k_office:'कार्यालय निर्यात · अनुभाग 7',rep_title:'रिपोर्ट और निर्यात',rep_sub:'तिथि-सीमा CSV (हिंदी-सुरक्षित) और सारांश। आधार/बैंक डेटा कभी शामिल नहीं।',range:'तिथि सीमा',dl_csv:'CSV डाउनलोड',gen_brief:'सारांश बनाएँ',copy:'कॉपी',brief:'सारांश रिपोर्ट',k_ip:'मुख्य IP · Supabase में सर्वर-साइड',kb_title:'ज्ञान आधार',kb_sub:'समस्या → विभाग → पोर्टल → दस्तावेज़ → हिंदी SOP → SLA। यहाँ केवल पढ़ने योग्य।',k_where:'अभी आप कहाँ हैं',proj_title:'परियोजना स्थिति',proj_sub:'आपकी वास्तविक निर्माण यात्रा — रेपो, बैकएंड, ऐप, पायलट।',milestones:'मील के पत्थर',data_mode:'डेटा मोड',controls:'प्रीव्यू नियंत्रण'}
@@ -858,7 +864,7 @@ $('langEn').onclick=()=>{S.lang='en';save();applyLang();renderAll()};
 $('langHi').onclick=()=>{S.lang='hi';save();applyLang();renderAll()};
 
 /* ================= LOGIN ================= */
-function fillWards(sel,district,val){sel.innerHTML='';for(let i=1;i<=WARDS[district];i++){const o=document.createElement('option');o.value=i;o.textContent='Ward '+i;if(i===val)o.selected=true;sel.appendChild(o)}}
+function fillWards(sel,district,val){sel.innerHTML='';for(let i=1;i<=WARDS[district];i++){const o=document.createElement('option');o.value=i;o.textContent=wardLabel(district,i);if(i===val)o.selected=true;sel.appendChild(o)}}
 fillWards($('fWard'),'basti',12);
 $('fDistrict').onchange=e=>fillWards($('fWard'),e.target.value,1);
 $('loginForm').onsubmit=e=>{
@@ -873,7 +879,7 @@ $('loginForm').onsubmit=e=>{
 };
 function enterApp(){
  $('screen-login').style.display='none';$('screen-app').classList.add('on');
- $('topWard').textContent='📍 '+(S.district==='basti'?'Basti':'Gorakhpur')+' · Ward '+S.ward;
+ $('topWard').textContent='📍 '+(S.district==='basti'?'Basti':'Gorakhpur')+' · '+wardLabel(S.district,S.ward);
  $('volId').textContent=S.vol;$('volAv').textContent=S.vol.slice(-2);
  $('topDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
  applyLang();renderAll();go('overview');
@@ -891,7 +897,7 @@ function renderOverview(){
  const breach=cs.filter(c=>slaState(c)==='breach').length;
  const overdue=dueList().filter(c=>daysUntil(c.followUp)<0).length;
  const dueToday=dueList().filter(c=>daysUntil(c.followUp)===0).length;
- $('ovSub').textContent=(S.district==='basti'?'Basti Nagar Palika Parishad':'Gorakhpur Nagar Nigam')+' · Ward '+S.ward+' · '+cs.length+' lifetime cases';
+ $('ovSub').textContent=(S.district==='basti'?'Basti Nagar Palika Parishad':'Gorakhpur Nagar Nigam')+' · '+wardLabel(S.district,S.ward)+' · '+cs.length+' lifetime cases';
  const stats=[['Today',today,'forms scanned','var(--saffron)'],['Pending',pend,'awaiting action','var(--vermillion)'],['Referred',ref,'with departments','var(--amber)'],['Resolved',res,'citizens served','var(--green)'],['SLA breach',breach,'past deadline','var(--vermillion2)'],['Follow-ups due',overdue+dueToday,overdue+' overdue','var(--indigo)']];
  $('statGrid').innerHTML=stats.map(([l,n,d,c],i)=>`<div class="stat" style="--c:${c};animation:secin .4s ${i*60}ms both"><div class="n">${n}</div><div class="l">${l}</div><div class="d">${d}</div></div>`).join('');
  let al='';
@@ -1288,7 +1294,7 @@ $('btnReport').onclick=()=>{
  const st={pending:0,referred:0,resolved:0};l.forEach(c=>st[c.status]++);
  const br=l.filter(c=>slaState(c)==='breach');
  let t='════════ JAN-SAMVAD · WARD BRIEF ════════\n';
- t+='Generated : '+fmtD(todayISO())+' '+nowTime()+'\nVolunteer : '+S.vol+'  ·  '+(S.district==='basti'?'Basti':'Gorakhpur')+' Ward '+S.ward+'\nRange     : '+fmtD(from)+' → '+fmtD(to)+'\n';
+ t+='Generated : '+fmtD(todayISO())+' '+nowTime()+'\nVolunteer : '+S.vol+'  ·  '+(S.district==='basti'?'Basti':'Gorakhpur')+' · '+wardLabel(S.district,S.ward)+'\nRange     : '+fmtD(from)+' → '+fmtD(to)+'\n';
  t+='────────────────────────────────────────\n';
  t+='TOTAL CASES      : '+l.length+'\nPending          : '+st.pending+'\nReferred         : '+st.referred+'\nResolved         : '+st.resolved+'\nSLA breached     : '+br.length+'\n';
  t+='────────────────────────────────────────\nTOP ISSUES\n';
@@ -1308,7 +1314,7 @@ function renderKB(){
   <a href="${v.url}" target="_blank" rel="noopener">🌐 ${v.url.replace('https://','')} ↗</a></div>`}).join('');
 }
 function renderProject(){
- $('pjVol').textContent=S.vol;$('pjWard').textContent=(S.district==='basti'?'Basti':'Gorakhpur')+' · Ward '+S.ward;$('pjCount').textContent=S.cases.length;
+ $('pjVol').textContent=S.vol;$('pjWard').textContent=(S.district==='basti'?'Basti':'Gorakhpur')+' · '+wardLabel(S.district,S.ward);$('pjCount').textContent=S.cases.length;
 }
 $('btnExportJson').onclick=()=>{
  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
